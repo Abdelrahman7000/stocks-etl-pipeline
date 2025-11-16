@@ -41,7 +41,7 @@ services:
     networks:
       - ndsnet
   
-  spark-master:
+  spark-master: 
     image: airflow/spark-master
     build: ./spark/master
     container_name: spark-master
@@ -67,7 +67,7 @@ services:
       - ndsnet
 
   metabase:
-    image: metabase/metabase:v0.52.8.4
+    image: metabase/metabase:latest #v0.52.8.4
     restart: always
     ports:
       - 3000:3000
