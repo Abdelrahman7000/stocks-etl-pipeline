@@ -23,5 +23,26 @@ def _get_minio_client():
     return client
 
 
+def load_to_minio(json_data):
+    '''
+    Args: 
+        json_data (dict): The data to be uploaded to MinIO.
 
+    Returns:
+        str: A string representing the location of the uploaded object.
+    '''
+    client = _get_minio_client()
+    
+    if not client.bucket_exists(STG_BUCKET):
+        client.make_bucket(STG_BUCKET)
+
+    today = datetime.date.today()
+    data = json.dumps(json_data, ensure_ascii=False).encode('utf8')
+    objw = client.put_object(
+        bucket_name=STG_BUCKET,
+        object_name=f'raw/{SYMBOL}/prices_{today}.json',
+        data=BytesIO(data),
+        length=len(data)
+    )
+    return f'{objw.bucket_name}/{SYMBOL}'
 
